@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINOXX Spreadsheet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:#172033;font-family:Arial,sans-serif}
+header{background:white;padding:19px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0000000c;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900}
+.menu{font-size:25px}
+main{max-width:1100px;margin:auto;padding:25px 4%}
+h1{font-size:29px;margin:12px 0}
+.subtitle{color:#7a8497}
+.search{width:100%;padding:17px;border:1px solid #e0e4ee;border-radius:30px;font-size:16px;margin:20px 0}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0 17px}
+.categories button{white-space:nowrap;border:1px solid #dce1f0;background:white;color:#33415e;padding:11px 17px;border-radius:25px;font-weight:bold}
+.categories button.active{background:#465ce5;color:white;border-color:#465ce5}
+.invite{background:#171c2b;color:white;border-radius:18px;padding:22px;margin:20px 0;text-align:center}
+.invite small{color:#b9c3d8}
+.invite h2{font-size:34px;letter-spacing:3px;margin:12px}
+.action{display:inline-block;background:#5266ed;color:white;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.copy{background:white;color:#20283b;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.product{background:white;border:1px solid #e8ebf2;border-radius:15px;padding:18px;min-height:145px}
+.product strong{font-size:16px}
+.product p{color:#7a8497;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:#7a8497;background:white;border-radius:15px}
+footer{text-align:center;padding:30px;color:#8790a0;font-size:13px}
+.overlay{position:fixed;inset:0;background:#101522d9;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:white;border-radius:22px;padding:25px;width:100%;max-width:420px;text-align:center;max-height:90vh;overflow:auto}
+.modal h2{margin:5px 0 8px;font-size:25px}
+.modal p{color:#778197;font-size:14px;line-height:1.5}
+.agent{display:block;text-decoration:none;padding:15px;border-radius:12px;margin-top:12px;font-weight:bold;color:white;background:#202638}
+.agent.us{background:#465ce5}
+.agent.disabled{background:#e9ecf4;color:#59647b}
+.skip{margin-top:17px;background:none;border:0;color:#65718a;text-decoration:underline;padding:10px;font-size:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LINOXX Spreadsheet</div>
+  <div class="menu">☰</div>
+</header>
+
+<main>
+  <h1>Global Spreadsheet</h1>
+  <div class="subtitle">Find your favourite products</div>
+
+  <input class="search" id="search" placeholder="Search products, brands, categories..." oninput="render()">
+
+  <div class="categories" id="categories">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Shoes',this)">Shoes</button>
+    <button onclick="setCategory('T-Shirts',this)">T-Shirts</button>
+    <button onclick="setCategory('Hoodies',this)">Hoodies</button>
+    <button onclick="setCategory('Pants',this)">Pants</button>
+    <button onclick="setCategory('Accessories',this)">Accessories</button>
+  </div>
+
+  <section class="invite">
+    <small>MY PERSONAL USFANS INVITATION</small>
+    <h2>LINOXX</h2>
+    <a class="action" href="https://usfans.com/register?ref=LINOXX" target="_blank" rel="noopener">JOIN USFANS ↗</a>
+    <button class="action copy" onclick="copyCode()">COPY CODE</button>
+  </section>
+
+  <h2>All Products</h2>
+  <div class="grid" id="products">
+    <div class="empty">Your products will appear here.<br><br>Product catalogue coming soon!</div>
+  </div>
+</main>
+
+<footer>
+  LINOXX Spreadsheet · Product links and prices may change.
+</footer>
+
+<div class="overlay" id="welcome">
+  <div class="modal">
+    <h2>Welcome to LINOXX!</h2>
+    <p>Before exploring the spreadsheet, choose your preferred shopping agent.</p>
+
+    <a class="agent us" href="https://usfans.com/register?ref=LINOXX" target="_blank" rel="noopener">
+      USFANS · JOIN WITH MY CODE LINOXX ↗
+    </a>
+
+    <div class="agent disabled">OPBUY · INVITATION LINK COMING SOON</div>
+    <div class="agent disabled">LITBUY · INVITATION LINK COMING SOON</div>
+
+    <button class="skip" onclick="closeWelcome()">Skip and explore spreadsheet</button>
+  </div>
+</div>
+
+<script>
+let category = "All";
+
+function setCategory(value,button){
+  category=value;
+  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  render();
+}
+
+function render(){
+  const query=document.getElementById("search").value.toLowerCase();
+  const box=document.getElementById("products");
+  box.innerHTML='<div class="empty">No products added yet. Your catalogue will appear here.</div>';
+}
+
+function copyCode(){
+  navigator.clipboard.writeText("LINOXX").then(()=>{
+    alert("Invitation code LINOXX copied!");
+  }).catch(()=>{
+    alert("Your invitation code is LINOXX");
+  });
+}
+
+function closeWelcome(){
+  document.getElementById("welcome").style.display="none";
+  localStorage.setItem("linoxxWelcomeSeen","yes");
+}
+
+if(localStorage.getItem("linoxxWelcomeSeen")==="yes"){
+  document.getElementById("welcome").style.display="none";
+}
+</script>
+
+</body>
+</html>
