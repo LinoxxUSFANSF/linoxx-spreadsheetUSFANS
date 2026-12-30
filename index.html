@@ -4,281 +4,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LINOXX - USFans Spreadsheet</title>
+<title>LINOXX Spreadsheet</title>
 <style>
-:root {
-  --bg:#0b0d12;
-  --panel:#141821;
-  --text:#f4f6fb;
-  --muted:#9ba6b8;
-  --accent:#f2a33a;
-  --line:#293243;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font:15px/1.5 Arial,sans-serif;
+header{
+ background:#171717;
+ padding:25px 15px;
+ text-align:center;
+ border-bottom:2px solid #ff7900;
 }
-header {
-  padding:42px 22px 30px;
-  background:radial-gradient(ellipse at top,#27334a,#0b0d12);
-  text-align:center;
-  border-bottom:1px solid var(--line);
+.logo{
+ color:#ff7900;
+ font-size:32px;
+ font-weight:900;
+ letter-spacing:3px;
 }
-.logo {
-  font-size:13px;
-  letter-spacing:4px;
-  color:var(--accent);
-  font-weight:800;
+header p{color:#aaa;font-size:13px}
+.register{
+ display:inline-block;
+ background:#ff7900;
+ color:#111;
+ padding:12px 22px;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:10px;
 }
-h1 {
-  font-size:clamp(34px,7vw,62px);
-  margin:10px 0 4px;
+.container{max-width:1200px;margin:auto;padding:20px}
+.search{
+ width:100%;
+ padding:15px;
+ background:#202020;
+ border:1px solid #444;
+ border-radius:9px;
+ color:white;
+ font-size:16px;
+ margin-bottom:18px;
 }
-header p { color:var(--muted); }
-.cta {
-  display:inline-block;
-  margin-top:22px;
-  padding:12px 20px;
-  border-radius:10px;
-  background:var(--accent);
-  color:#17120a;
-  text-decoration:none;
-  font-weight:800;
+.filters{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding-bottom:15px;
 }
-main {
-  max-width:1120px;
-  margin:auto;
-  padding:26px 18px 60px;
+.filters button{
+ background:#242424;
+ color:white;
+ border:1px solid #444;
+ padding:10px 15px;
+ border-radius:7px;
+ cursor:pointer;
+ white-space:nowrap;
 }
-.notice {
-  padding:13px 15px;
-  border:1px solid #554326;
-  background:#241d13;
-  border-radius:12px;
-  color:#f5d6a5;
-  margin-bottom:22px;
+.filters button.active{
+ background:#ff7900;
+ color:#111;
+ border-color:#ff7900;
+ font-weight:bold;
 }
-.toolbar { margin-bottom:18px; }
-.toolbar input {
-  width:100%;
-  padding:13px 15px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:10px;
-  color:var(--text);
-  font-size:16px;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+ gap:15px;
 }
-.filters {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
+.card{
+ background:#1b1b1b;
+ border:1px solid #303030;
+ border-radius:12px;
+ overflow:hidden;
+ transition:.2s;
 }
-.filters button {
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--text);
-  padding:9px 13px;
-  border-radius:999px;
-  cursor:pointer;
+.card:hover{border-color:#ff7900;transform:translateY(-3px)}
+.card img{
+ width:100%;
+ aspect-ratio:1/1;
+ object-fit:contain;
+ background:#fff;
+ display:block;
 }
-.filters button.active {
-  background:var(--accent);
-  color:#17120a;
-  font-weight:700;
+.info{padding:12px}
+.price{
+ color:#ff7900;
+ font-size:21px;
+ font-weight:900;
+ margin-bottom:12px;
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  gap:14px;
+.open{
+ display:block;
+ text-align:center;
+ background:#ff7900;
+ color:#111;
+ padding:11px 5px;
+ border-radius:7px;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:900;
 }
-.card {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
+.open:hover{background:#ff922e}
+.empty{
+ text-align:center;
+ color:#aaa;
+ padding:35px;
+ grid-column:1/-1;
 }
-.placeholder {
-  height:145px;
-  background:linear-gradient(135deg,#202a3a,#121720);
-  display:grid;
-  place-items:center;
-  color:#718096;
-  font-size:38px;
-  font-weight:800;
+footer{
+ text-align:center;
+ color:#777;
+ padding:30px 15px;
+ font-size:12px;
 }
-.info { padding:14px; }
-.info h3 { margin:0 0 5px; }
-.info p {
-  margin:4px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-.price {
-  font-size:19px!important;
-  color:var(--accent)!important;
-  font-weight:800;
-  margin:9px 0!important;
-}
-.product-link {
-  display:block;
-  text-align:center;
-  margin-top:12px;
-  padding:10px;
-  border-radius:9px;
-  background:var(--accent);
-  color:#17120a;
-  text-decoration:none;
-  font-weight:800;
-}
-.empty {
-  grid-column:1/-1;
-  text-align:center;
-  padding:35px;
-  color:var(--muted);
-}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:25px;
-  border-top:1px solid var(--line);
-}
-@media(max-width:520px) {
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .placeholder { height:105px; }
-  .info { padding:11px; }
-  .info h3 { font-size:14px; }
+@media(max-width:450px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .container{padding:12px}
+ .logo{font-size:28px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">LINOXX PRESENTS</div>
-  <h1>USFANS <span style="color:#f2a33a">SPREADSHEET</span></h1>
-  <p>Il tuo catalogo di prodotti, organizzato in un unico posto.</p>
-  <a class="cta"
-     href="https://usfans.com/register?ref=LINOXX"
-     target="_blank">
-     REGISTRATI SU USFANS · LINOXX
-  </a>
+ <div class="logo">LINOXX</div>
+ <p>USFANS PRODUCT SPREADSHEET</p>
+ <a class="register" href="https://usfans.com/register?ref=LINOXX" target="_blank">
+  REGISTRATI SU USFANS
+ </a>
 </header>
 
-<main>
-<div class="notice">
-  Catalogo LINOXX: 50 prodotti inseriti.
-  Ogni pulsante apre il prodotto su USFans con il referral LINOXX.
-</div>
+<main class="container">
+ <input
+  class="search"
+  id="search"
+  type="search"
+  placeholder="Cerca per ID prodotto..."
+ >
 
-<div class="toolbar">
-  <input id="search" type="search"
-  placeholder="Cerca per ID o numero prodotto...">
-</div>
+ <div class="filters" id="filters">
+  <button class="active" data-section="0">TUTTI</button>
+  <button data-section="1">1–10</button>
+  <button data-section="2">11–20</button>
+  <button data-section="3">21–30</button>
+  <button data-section="4">31–40</button>
+  <button data-section="5">41–50</button>
+ </div>
 
-<nav class="filters" id="filters">
-  <button class="active" data-section="Tutti">Tutti (50)</button>
-  <button data-section="1">Sezione 1 · 1-10</button>
-  <button data-section="2">Sezione 2 · 11-20</button>
-  <button data-section="3">Sezione 3 · 21-30</button>
-  <button data-section="4">Sezione 4 · 31-40</button>
-  <button data-section="5">Sezione 5 · 41-50</button>
-</nav>
-
-<section class="grid" id="grid"></section>
+ <div class="grid" id="products"></div>
 </main>
 
 <footer>
-  LINOXX · USFANS SPREADSHEET<br>
-  Link di registrazione: usfans.com/register?ref=LINOXX
+ LINOXX © 2026 — All rights reserved
 </footer>
 
 <script>
-const ids = [
-"7848466942","7848435426","7845468675","7848435426",
-"7848429260","7848453152","7845531677","7848504110",
-"7845504121","7845508079","7848441362","7845460481",
-"7848466870","7845462373","7845462373","7848441364",
-"7845470575","7845478329","7848425280","7845444995",
-"7848512042","7735104494","7845523745","7845421243",
-"7848456882","7720956378","7845466409","7848533884",
-"7845490123","7719317153","7848417454","7848431370",
-"7845527731","7848431594","7848524104","7848494272",
-"7848488192","7848437116","7845470421","7848506120",
-"7722821826","7845488009","7848508054","7848515818",
-"7848497938","7722163627","7725147722","7845435135",
-"7848480376","7848502180"
+const products = [
+ {id:"7848466942",price:"90",image:"https://si.geilicdn.com/open1755535419-1234478995-4ede0000019ffe5ef0db0aa08269_1199_1199.jpg"},
+ {id:"7848435426",price:"50",image:"https://si.geilicdn.com/pcitem2049013171-0dc50000019fd5ea39980a2315ef_600_600.jpg"},
+ {id:"7845468675",price:"90",image:"https://si.geilicdn.com/pcitem2049013171-1a6c0000019fd5e4e3d60a210256_1000_1000.jpg"},
+ {id:"7848435426",price:"50",image:"https://si.geilicdn.com/pcitem2049013171-0dc50000019fd5ea39980a2315ef_600_600.jpg"},
+ {id:"7848429260",price:"45",image:"https://si.geilicdn.com/open1782673821-1234478995-388100000199e2bb21790a22d249_800_800.jpg"},
+ {id:"7848453152",price:"70",image:"https://si.geilicdn.com/pcitem2049013171-7b010000019f03a642c70a20e2c5_800_1422.jpg"},
+ {id:"7845531677",price:"50",image:"https://si.geilicdn.com/pcitem2049013171-6dc90000019f1695041d0a207569_800_800.jpg"},
+ {id:"7848504110",price:"40",image:"https://si.geilicdn.com/pcitem2049013171-42c40000019f168bf1660a2304aa_800_800.jpg"},
+ {id:"7845504121",price:"20",image:"https://si.geilicdn.com/pcitem2049013171-5e220000019f176c517b0a20e7c7-unadjust_800_1001.png"},
+ {id:"7845508079",price:"50",image:"https://si.geilicdn.com/open1755535419-1234478995-0a3c0000019f1793e6fe0a23b491_1067_1067.jpg"},
+
+ {id:"7848441362",price:"40",image:"https://si.geilicdn.com/pcitem2049013171-42980000019f17eaa9f10a22d1a4_800_800.jpg"},
+ {id:"7845460481",price:"40",image:"https://si.geilicdn.com/pcitem1950523107-4f030000019c945d33a90a20e2c5_800_800.jpg"},
+ {id:"7848466870",price:"20",image:"https://si.geilicdn.com/open1755535419-1234478995-52c70000019f6eaa95420a23b4de_800_800.jpg"},
+ {id:"7845462373",price:"40",image:"https://si.geilicdn.com/pcitem1950523107-2eca000001986efce7620a23038e_800_688.jpg"},
+ {id:"7845462373",price:"40",image:"https://si.geilicdn.com/pcitem1950523107-2eca000001986efce7620a23038e_800_688.jpg"},
+ {id:"7848441364",price:"55",image:"https://si.geilicdn.com/pcitem2049013171-0b480000019f17efd7510a23037f_800_800.jpg"},
+ {id:"7845470575",price:"65",image:"https://si.geilicdn.com/pcitem2049013171-58930000019f17626e800a230115_768_1024.jpg"},
+ {id:"7845478329",price:"88",image:"https://si.geilicdn.com/pcitem2049013171-50f60000019f0727e6c20a8133cc_601_546.jpg"},
+ {id:"7848425280",price:"40",image:"https://si.geilicdn.com/open1746143933-1234478995-2aff0000019b69f5c3e60a8115c2_800_800.jpg"},
+ {id:"7845444995",price:"15",image:"https://si.geilicdn.com/pcitem2049013171-67b10000019ea4f5615b0a81347d_1170_1047.jpg"},
+
+ {id:"7848512042",price:"55",image:"https://si.geilicdn.com/pcitem2049013171-11170000019e9e8b253d0a210256_1170_1038.jpg"},
+ {id:"7735104494",price:"55",image:"https://si.geilicdn.com/pcitem2049013171-09cc0000019f5ff19d510a20e2c5_968_872.jpg"},
+ {id:"7845523745",price:"20",image:"https://si.geilicdn.com/pcitem2049013171-53bc0000019f3738532a0a21146b-unadjust_406_403.png"},
+ {id:"7845421243",price:"40",image:"https://si.geilicdn.com/open1755535419-1234478995-7a550000019d7c28238b0a231226_800_800.jpg"},
+ {id:"7848456882",price:"35",image:"https://si.geilicdn.com/pcitem2049013171-6dad0000019e9e3c9c660a2315ef_1150_1053.jpg"},
+ {id:"7720956378",price:"100",image:"https://si.geilicdn.com/pcitem2049013171-70f00000019e9eea40320a811411_821_842.jpg"},
+ {id:"7845466409",price:"88",image:"https://si.geilicdn.com/pcitem2049013171-7c030000019e9ddbe6770a231316_1170_1055.jpg"},
+ {id:"7848533884",price:"70",image:"https://si.geilicdn.com/pcitem2049013171-52e10000019f8840dc210a2304aa_1276_1276.jpg"},
+ {id:"7845490123",price:"50",image:"https://si.geilicdn.com/pcitem2049013171-51e70000019e9e038a650a811411_1170_1038.jpg"},
+ {id:"7719317153",price:"45",image:"https://si.geilicdn.com/open1782673821-1234478995-67ce00000197e95d368c0a231226_800_800.jpg"},
+
+ {id:"7848417454",price:"35",image:"https://si.geilicdn.com/pcitem1876822254-280a0000019a8cad36890a23047e_800_800.jpg"},
+ {id:"7848431370",price:"10",image:"https://si.geilicdn.com/pcitem2049013171-32c70000019eb5d977580a20e284_800_797.jpg"},
+ {id:"7845527731",price:"45",image:"https://si.geilicdn.com/open1755535419-1234478995-1ac90000019dbeac84750a8115c2_1080_1080.jpg"},
+ {id:"7848431594",price:"19.99",image:"https://si.geilicdn.com/pcitem2049013171-48600000019eb6ab86740a2303ee_800_800.jpg"},
+ {id:"7848524104",price:"85",image:"https://si.geilicdn.com/pcitem2049013171-623d0000019f4480cb010a231177_800_600.jpg"},
+ {id:"7848494272",price:"25",image:"https://si.geilicdn.com/pcitem2049013171-54710000019f072a764e0a8133cc_1920_1920.jpg"},
+ {id:"7848488192",price:"10",image:"https://si.geilicdn.com/pcitem2049013171-4d8b0000019ea08f6bc00a2103bd_800_800.jpg"},
+ {id:"7848437116",price:"35",image:"https://si.geilicdn.com/open1732899013-1234478995-45620000019a91ceddc00a23b491_828_828.jpg"},
+ {id:"7845470421",price:"80",image:"https://si.geilicdn.com/pcitem2049013171-78d20000019ea0fd3ab80a239646_800_800.jpg"},
+ {id:"7848506120",price:"55",image:"https://si.geilicdn.com/pcitem2049013171-58200000019fdf1438e70a230115_800_533.jpg"},
+
+ {id:"7722821826",price:"9.99",image:"https://si.geilicdn.com/pcitem2049013171-28e20000019ea08179220a23037f_800_800.jpg"},
+ {id:"7845488009",price:"45",image:"https://si.geilicdn.com/open1782673821-1234478995-4b1c000001984c91ecfa0a23b491_1290_1278.jpg"},
+ {id:"7848508054",price:"80",image:"https://si.geilicdn.com/pcitem2049013171-0fe60000019f366330470a2103bd_781_451.jpg"},
+ {id:"7848515818",price:"25",image:"https://si.geilicdn.com/open1746143933-1234478995-75430000019c3d93ac9d0a23b491_1000_1000.jpg"},
+ {id:"7848497938",price:"55",image:"https://si.geilicdn.com/pcitem1950523107-227a0000019a8ca091750a8134f0_1080_1080.jpg"},
+ {id:"7722163627",price:"100",image:"https://si.geilicdn.com/open1782673821-1234478995-20a000000197ea62da780a23b491_570_760.jpg"},
+ {id:"7725147722",price:"45",image:"https://si.geilicdn.com/open1782673821-1234478995-7bf700000197e9a490770aa0c791_1200_1200.jpg"},
+ {id:"7845435135",price:"35",image:"https://si.geilicdn.com/open1782673821-1234478995-7bdc000001987573ea990aa043f9_1920_1920.jpg"},
+ {id:"7848480376",price:"80",image:"https://si.geilicdn.com/pcitem2049013171-588b0000019ea0b758630a23047e_800_1066.jpg"},
+ {id:"7848502180",price:"40",image:"https://si.geilicdn.com/pcitem2049013171-756c0000019f0752cf740a2315ef_1440_1920.jpg"}
 ];
 
-const prices = [
-90,50,90,50,45,70,50,40,20,50,
-40,40,20,40,40,55,65,88,40,15,
-55,55,20,40,35,100,88,70,50,45,
-35,10,45,19.99,85,25,10,35,80,55,
-9.99,45,80,25,55,100,45,35,80,40
-];
+let selectedSection = 0;
 
-const products = ids.map((id,i) => ({
-  number:i+1,
-  id:id,
-  price:prices[i],
-  section:Math.floor(i/10)+1,
-  url:`https://www.usfans.com/product/3/${id}?ref=LINOXX`
-}));
+function render(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const box=document.getElementById("products");
 
-const grid = document.getElementById("grid");
-const search = document.getElementById("search");
-const buttons = [...document.querySelectorAll(".filters button")];
+ const filtered=products.filter((p,i)=>{
+  const section=Math.floor(i/10)+1;
+  const matchesSection=selectedSection===0||section===selectedSection;
+  const matchesSearch=p.id.toLowerCase().includes(query);
+  return matchesSection&&matchesSearch;
+ });
 
-let section = "Tutti";
+ if(filtered.length===0){
+  box.innerHTML='<div class="empty">Nessun prodotto trovato.</div>';
+  return;
+ }
 
-function render() {
-  const q = search.value.trim().toLowerCase();
-
-  const filtered = products.filter(p =>
-    (section === "Tutti" || String(p.section) === section) &&
-    (`${p.number} ${p.id}`).toLowerCase().includes(q)
-  );
-
-  grid.innerHTML = filtered.length
-    ? filtered.map(p => `
-      <article class="card">
-        <div class="placeholder">#${p.number}</div>
-        <div class="info">
-          <h3>Prodotto ${p.number}</h3>
-          <p>ID: ${p.id}</p>
-          <p>Sezione ${p.section}</p>
-          <p class="price">
-            €${p.price.toFixed(2).replace(".",",")}
-          </p>
-          <a class="product-link"
-             href="${p.url}"
-             target="_blank"
-             rel="noopener">
-             APRI SU USFANS
-          </a>
-        </div>
-      </article>
-    `).join("")
-    : '<div class="empty">Nessun prodotto trovato.</div>';
+ box.innerHTML=filtered.map(p=>`
+  <article class="card">
+   <img src="${p.image}" alt="Immagine prodotto" loading="lazy">
+   <div class="info">
+    <div class="price">€${p.price}</div>
+    <a class="open"
+       href="https://www.usfans.com/product/3/${p.id}?ref=LINOXX"
+       target="_blank" rel="noopener noreferrer">
+       APRI SU USFANS
+    </a>
+   </div>
+  </article>
+ `).join("");
 }
 
-buttons.forEach(button => {
-  button.addEventListener("click", () => {
-    section = button.dataset.section;
-    buttons.forEach(b =>
-      b.classList.toggle("active", b === button)
-    );
-    render();
-  });
+document.getElementById("search").addEventListener("input",render);
+
+document.querySelectorAll(".filters button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedSection=Number(button.dataset.section);
+  render();
+ });
 });
 
-search.addEventListener("input", render);
 render();
 </script>
-
 </body>
 </html>
+
