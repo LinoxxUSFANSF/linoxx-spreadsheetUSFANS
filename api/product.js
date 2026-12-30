@@ -6,7 +6,7 @@ export default async function handler(req, res) {
 
     const js = await response.text();
 
-    const terms = ["goodsId", "productDetail", "goods/detail"];
+    const terms = ["iA=", "function iA", "iA(", "goods/detail"];
 
     const results = {};
 
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 
       results[term] = index === -1
         ? "Not found"
-        : js.slice(Math.max(0, index - 500), index + 1200);
+        : js.slice(Math.max(0, index - 500), index + 1500);
     }
 
     return res.status(200).json(results);
