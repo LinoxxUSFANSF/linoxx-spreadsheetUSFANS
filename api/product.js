@@ -1,37 +1,32 @@
 export default async function handler(req, res) {
-  const id = req.query.id;
-
-  if (!id) {
-    return res.status(400).json({ error: "Missing ID" });
-  }
-
   try {
     const response = await fetch(
-      `https://www.usfans.com/product/3/${id}?ref=LINOXX`,
-      {
-        headers: {
-          "User-Agent": "Mozilla/5.0",
-          "Accept": "text/html"
-        }
-      }
+      "https://www.usfans.com/assets/js/index-BGtjBLwI.js"
     );
 
-    const html = await response.text();
+    const js = await response.text();
 
-    const scripts = html.match(/<script[^>]*src=["'][^"']+["'][^>]*>/gi) || [];
+    const keywords = ["product", "detail", "api"];
 
-    const meta = [...html.matchAll(/<meta[^>]+>/gi)].map(m => m[0]);
+    const results = {};
+
+    for (const word of keywords) {
+      const positions = [...js.matchAll(new RegExp(word, "gi"))]
+        .slice(0, 10)
+        .map(match => js.slice(
+          Math.max(0, match.index - 150),
+          match.index + 250
+        ));
+
+      results[word] = positions;
+    }
 
     return res.status(200).json({
       status: response.status,
-      pageLength: html.length,
-      scripts: scripts.slice(0, 15),
-      metadata: meta.slice(0, 30)
+      length: js.length,
+      results
     });
-
   } catch (error) {
-    return res.status(500).json({
-      error: error.message
-    });
+    return res.status(500).json({ error: error.message });
   }
 }
