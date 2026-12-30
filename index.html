@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINOXX Spreadsheet</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f7f8fc;
+ color:#172033;
+ font-family:Arial,sans-serif
+}
+header{
+ background:white;
+ padding:19px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 8px #0000000c;
+ position:sticky;
+ top:0;
+ z-index:5
+}
+.logo{font-size:23px;font-weight:900}
+main{max-width:1100px;margin:auto;padding:25px 4%}
+h1{font-size:28px;margin:12px 0}
+.subtitle{color:#7a8497}
+.search{
+ width:100%;
+ padding:17px;
+ border:1px solid #e0e4ee;
+ border-radius:30px;
+ font-size:16px;
+ margin:20px 0
+}
+.categories{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:5px 0 17px
+}
+.categories button{
+ white-space:nowrap;
+ border:1px solid #dce1f0;
+ background:white;
+ color:#33415e;
+ padding:11px 17px;
+ border-radius:25px;
+ font-weight:bold;
+ cursor:pointer
+}
+.categories button.active{
+ background:#465ce5;
+ color:white;
+ border-color:#465ce5
+}
+.invite{
+ background:#171c2b;
+ color:white;
+ border-radius:18px;
+ padding:22px;
+ margin:20px 0;
+ text-align:center
+}
+.invite small{color:#b9c3d8}
+.invite h2{font-size:34px;letter-spacing:3px;margin:12px}
+.action{
+ display:inline-block;
+ background:#5266ed;
+ color:white;
+ padding:14px 22px;
+ border-radius:10px;
+ text-decoration:none;
+ font-weight:bold;
+ border:0;
+ cursor:pointer
+}
+.copy{background:white;color:#20283b;margin-left:6px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:15px;
+ margin-top:18px
+}
+.product{
+ background:white;
+ border:1px solid #e8ebf2;
+ border-radius:15px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column
+}
+.product img{
+ width:100%;
+ aspect-ratio:1/1;
+ object-fit:cover;
+ background:#edf0f5
+}
+.product-info{padding:15px}
+.product strong{font-size:15px;line-height:1.4}
+.product-price{
+ color:#465ce5;
+ font-size:18px;
+ font-weight:bold;
+ margin:10px 0
+}
+.product a{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#465ce5;
+ color:white;
+ padding:13px;
+ border-radius:9px;
+ font-size:13px;
+ font-weight:bold
+}
+.empty{
+ text-align:center;
+ padding:35px 15px;
+ color:#7a8497;
+ background:white;
+ border-radius:15px;
+ grid-column:1/-1
+}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#8790a0;
+ font-size:13px
+}
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#101522d9;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px
+}
+.modal{
+ background:white;
+ border-radius:22px;
+ padding:25px;
+ width:100%;
+ max-width:420px;
+ text-align:center
+}
+.modal h2{margin:5px 0 8px;font-size:25px}
+.modal p{color:#778197;font-size:14px;line-height:1.5}
+.agent{
+ display:block;
+ text-decoration:none;
+ padding:16px;
+ border-radius:12px;
+ margin-top:15px;
+ font-weight:bold;
+ color:white;
+ background:#465ce5
+}
+.skip{
+ margin-top:17px;
+ background:none;
+ border:0;
+ color:#65718a;
+ text-decoration:underline;
+ padding:10px;
+ font-size:14px;
+ cursor:pointer
+}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">LINOXX Spreadsheet</div>
+</header>
+
+<main>
+
+<h1>Product Spreadsheet</h1>
+<div class="subtitle">Find your favourite products</div>
+
+<input
+ class="search"
+ id="search"
+ placeholder="Search products, brands..."
+ oninput="render()"
+>
+
+<div class="categories" id="categories">
+ <button class="active" onclick="setCategory('All',this)">All</button>
+ <button onclick="setCategory('Shoes',this)">Shoes</button>
+ <button onclick="setCategory('T-Shirts',this)">T-Shirts</button>
+ <button onclick="setCategory('Shorts',this)">Shorts</button>
+ <button onclick="setCategory('Pants',this)">Pants</button>
+ <button onclick="setCategory('Hoodies',this)">Hoodies</button>
+ <button onclick="setCategory('Jackets',this)">Jackets</button>
+ <button onclick="setCategory('Accessories',this)">Accessories</button>
+</div>
+
+<section class="invite">
+ <small>MY PERSONAL USFANS INVITATION</small>
+ <h2>LINOXX</h2>
+ <a class="action"
+ href="https://usfans.com/register?ref=LINOXX"
+ target="_blank" rel="noopener">
+ JOIN USFANS ↗
+ </a>
+ <button class="action copy" onclick="copyCode()">
+ COPY CODE
+ </button>
+</section>
+
+<h2>All Products</h2>
+
+<div class="grid" id="products"></div>
+
+</main>
+
+<footer>
+ LINOXX Spreadsheet · Product links and prices may change.
+</footer>
+
+<div class="overlay" id="welcome">
+ <div class="modal">
+  <h2>Welcome to LINOXX!</h2>
+  <p>Join USFans using my personal invitation code.</p>
+
+  <a class="agent"
+  href="https://usfans.com/register?ref=LINOXX"
+  target="_blank" rel="noopener">
+  USFANS · JOIN WITH MY CODE LINOXX ↗
+  </a>
+
+  <button class="skip" onclick="closeWelcome()">
+  Skip and explore spreadsheet
+  </button>
+ </div>
+</div>
+
+<script>
+
+// =====================================
+// AGGIUNGI QUI I TUOI PRODOTTI
+// =====================================
+
+const products = [
+
+{
+ name:"Fendi Water-Reactive Swim Shorts",
+ price:"$19 / €17",
+ category:"Shorts",
+ image:"",
+ url:"https://www.usfans.com/product/3/7845476447?ref=LINOXX"
+},
+
+{
+ name:"Moncler Shorts",
+ price:"$19 / €17",
+ category:"Shorts",
+ image:"",
+ url:"https://www.usfans.com/product/3/7848449402?ref=LINOXX"
+}
+
+];
+
+// =====================================
+
+let category="All";
+
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
+function render(){
+
+ const query=document.getElementById("search")
+ .value.toLowerCase();
+
+ const box=document.getElementById("products");
+
+ const filtered=products.filter(p=>
+ (category==="All"||p.category===category)&&
+ p.name.toLowerCase().includes(query)
+ );
+
+ if(filtered.length===0){
+ box.innerHTML='<div class="empty">No products found.</div>';
+ return;
+ }
+
+ box.innerHTML=filtered.map(p=>`
+
+ <div class="product">
+
+ ${p.image
+ ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+ : `<div style="aspect-ratio:1;background:#edf0f5;display:grid;place-items:center;color:#8790a0">IMAGE COMING SOON</div>`
+ }
+
+ <div class="product-info">
+ <strong>${p.name}</strong>
+ <div class="product-price">${p.price}</div>
+ <a href="${p.url}" target="_blank" rel="noopener">
+ VIEW PRODUCT ↗
+ </a>
+ </div>
+
+ </div>
+
+ `).join("");
+
+}
+
+function copyCode(){
+
+ if(navigator.clipboard){
+ navigator.clipboard.writeText("LINOXX")
+ .then(()=>alert("Code LINOXX copied!"))
+ .catch(()=>alert("Your code is LINOXX"));
+ }else{
+ alert("Your code is LINOXX");
+ }
+
+}
+
+function closeWelcome(){
+ document.getElementById("welcome").style.display="none";
+ localStorage.setItem("linoxxWelcomeSeen","yes");
+}
+
+if(localStorage.getItem("linoxxWelcomeSeen")==="yes"){
+ document.getElementById("welcome").style.display="none";
+}
+
+render();
+
+</script>
+
+</body>
+</html>
