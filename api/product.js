@@ -1,12 +1,12 @@
 export default async function handler(req, res) {
   try {
     const response = await fetch(
-      "https://www.usfans.com/assets/js/index-BGtjBLwI.js"
+      "https://www.usfans.com/assets/js/product-0iBMTULL.js"
     );
 
     const js = await response.text();
 
-    const terms = ["iA=", "function iA", "iA(", "goods/detail"];
+    const terms = ["goodsId", "yA(", "goods/info"];
 
     const results = {};
 
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 
       results[term] = index === -1
         ? "Not found"
-        : js.slice(Math.max(0, index - 500), index + 1500);
+        : js.slice(Math.max(0, index - 1000), index + 2000);
     }
 
     return res.status(200).json(results);
